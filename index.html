@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iOS Apps – KaruiRoll, KigenVault, KuroScan</title>
+<meta name="description" content="Three small iPhone apps that work 100% on your device: KaruiRoll, KigenVault and KuroScan. No ads, no account, one-time purchase Pro.">
+<meta name="theme-color" content="#1f2937">
+<meta property="og:title" content="iOS Apps – KaruiRoll, KigenVault, KuroScan">
+<meta property="og:image" content="assets/karuiroll-icon-256.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/karuiroll-favicon.png">
+<style>
+:root{--bg:#f7f7f5;--panel:#fff;--fg:#1c2430;--muted:#56606e;--line:#e2e2dc;--accent:#1f6feb;--radius:18px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);line-height:1.7;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 0}
+.brand{font-weight:800;font-size:1.15rem;color:var(--fg);text-decoration:none}
+.langs{display:flex;gap:6px}
+.langs button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:.9rem;font-family:inherit}
+.langs button[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:#fff;font-weight:700}
+.hero{padding:28px 0 10px}
+h1{font-size:2.1rem;line-height:1.25;margin:.2em 0}
+.lead{font-size:1.08rem;color:var(--muted);margin:.4em 0 0}
+.trust{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 0}
+.trust li,.badges li{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 12px;font-size:.86rem;color:var(--fg)}
+.apps{display:grid;gap:18px;margin-top:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:grid;grid-template-columns:112px 1fr;gap:22px;align-items:start}
+.card img.icon{width:112px;height:112px;border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,.12);display:block}
+.rank{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:2px 10px;background:#eef2ff;color:#3730a3}
+.card h2{margin:.35em 0 .1em;font-size:1.45rem}
+.tagline{margin:0;color:var(--muted)}
+.desc{margin:.6em 0 0}
+.badges{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:12px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:16px}
+.btn{display:inline-block;background:var(--fg);color:#fff;text-decoration:none;border-radius:999px;padding:8px 18px;font-weight:700}
+.links .legal{font-size:.92rem}
+section.support{margin-top:40px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+section.support h2{margin-top:0}
+footer{margin-top:36px;padding:22px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+@media (max-width:640px){
+  h1{font-size:1.7rem}
+  .card{grid-template-columns:1fr;gap:14px}
+  .card img.icon{width:84px;height:84px;border-radius:19px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="index.html" data-keeplang>iOS Apps</a>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="ja" lang="ja">JA</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="de" lang="de">DE</button><button type="button" data-lang="fr" lang="fr">FR</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 data-i18n="hero_title"></h1>
+  <p class="lead" data-i18n="hero_lead"></p>
+  <ul class="trust">
+    <li data-i18n="badge_local"></li><li data-i18n="badge_ads"></li><li data-i18n="badge_once"></li><li data-i18n="badge_ios"></li>
+  </ul>
+</section>
+
+<main class="apps">
+  <!-- #1 KaruiRoll -->
+  <article class="card" id="karuiroll">
+    <a href="./karuiroll/" data-keeplang aria-label="KaruiRoll"><img class="icon" src="assets/karuiroll-icon-256.png" width="112" height="112" alt="KaruiRoll"></a>
+    <div>
+      <span class="rank" data-i18n="kr_rank"></span>
+      <h2>KaruiRoll</h2>
+      <p class="tagline" data-i18n="kr_tagline"></p>
+      <p class="desc" data-i18n="kr_desc"></p>
+      <ul class="badges"><li data-i18n="badge_local"></li><li data-i18n="badge_ads"></li><li data-i18n="badge_once"></li><li data-i18n="badge_ios"></li></ul>
+      <div class="links">
+        <a class="btn" href="./karuiroll/" data-keeplang data-i18n="view"></a>
+        <a class="legal" href="./karuiroll/privacy.html" data-keeplang data-i18n="privacy"></a>
+        <a class="legal" href="./karuiroll/terms.html" data-keeplang data-i18n="terms"></a>
+      </div>
+    </div>
+  </article>
+
+  <!-- #2 KigenVault -->
+  <article class="card" id="kigenvault">
+    <a href="./kigenvault/" data-keeplang aria-label="KigenVault"><img class="icon" src="assets/kigenvault-icon-256.png" width="112" height="112" alt="KigenVault"></a>
+    <div>
+      <span class="rank" data-i18n="kv_rank"></span>
+      <h2>KigenVault</h2>
+      <p class="tagline" data-i18n="kv_tagline"></p>
+      <p class="desc" data-i18n="kv_desc"></p>
+      <ul class="badges"><li data-i18n="badge_local"></li><li data-i18n="badge_ads"></li><li data-i18n="badge_once"></li><li data-i18n="badge_ios"></li></ul>
+      <div class="links">
+        <a class="btn" href="./kigenvault/" data-keeplang data-i18n="view"></a>
+        <a class="legal" href="./kigenvault/privacy.html" data-keeplang data-i18n="privacy"></a>
+        <a class="legal" href="./kigenvault/terms.html" data-keeplang data-i18n="terms"></a>
+      </div>
+    </div>
+  </article>
+
+  <!-- #3 KuroScan -->
+  <article class="card" id="kuroscan">
+    <a href="./kuroscan/" data-keeplang aria-label="KuroScan"><img class="icon" src="assets/kuroscan-icon-256.png" width="112" height="112" alt="KuroScan"></a>
+    <div>
+      <span class="rank" data-i18n="ks_rank"></span>
+      <h2>KuroScan</h2>
+      <p class="tagline" data-i18n="ks_tagline"></p>
+      <p class="desc" data-i18n="ks_desc"></p>
+      <ul class="badges"><li data-i18n="badge_local"></li><li data-i18n="badge_ads"></li><li data-i18n="badge_once"></li><li data-i18n="badge_ios"></li></ul>
+      <div class="links">
+        <a class="btn" href="./kuroscan/" data-keeplang data-i18n="view"></a>
+        <a class="legal" href="./kuroscan/privacy.html" data-keeplang data-i18n="privacy"></a>
+        <a class="legal" href="./kuroscan/terms.html" data-keeplang data-i18n="terms"></a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<section class="support" id="support">
+  <h2 data-i18n="support_title"></h2>
+  <p><span data-i18n="support_text"></span> <a href="mailto:c95277030@gmail.com">c95277030@gmail.com</a></p>
+  <p class="lead" style="font-size:.95rem" data-i18n="support_note"></p>
+</section>
+
+<footer>
+  <span data-i18n="footer"></span>
+</footer>
+</div>
+<script>
+const I18N = {
+  "en": {
+    "title": "iOS Apps – KaruiRoll, KigenVault, KuroScan",
+    "description": "Three small iPhone apps that work 100% on your device: KaruiRoll, KigenVault and KuroScan. No ads, no account, one-time purchase Pro.",
+    "hero_title": "Small iPhone apps that keep your data on your iPhone",
+    "hero_lead": "No accounts, no ads, no tracking. Each app does one job well, and Pro is a one-time purchase.",
+    "badge_local": "100% On-Device",
+    "badge_ads": "Zero Ads",
+    "badge_once": "One-Time Purchase",
+    "badge_ios": "iOS 17+",
+    "view": "View app page",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "kr_rank": "FLAGSHIP #1",
+    "kr_tagline": "Photo swipe organizer & on-device duplicate / screenshot cleaner",
+    "kr_desc": "Swipe left to delete, right to keep. KaruiRoll finds duplicate photos, screenshots and large videos on your iPhone and shows how much space you can free. Deleted items stay in Recently Deleted for 30 days.",
+    "kv_rank": "#2",
+    "kv_tagline": "Warranty & cancellation deadline guard with on-device Vision OCR",
+    "kv_desc": "Scan receipts and warranty cards with the camera. KigenVault reads dates on your device and reminds you before warranty ends or a contract cancellation deadline passes.",
+    "ks_rank": "#3",
+    "ks_tagline": "Offline PDF scanner with burn-in redaction, diagonal watermark & signature",
+    "ks_desc": "Scan paper documents into PDFs, paint redactions into the page image and export a new file. KuroScan then checks the export and shows whether the text layer, annotations and metadata are 0. Please review the preview yourself before sharing. Optional diagonal watermarks and handwritten signatures.",
+    "support_title": "Support",
+    "support_text": "Questions, feedback or bug reports: email us at",
+    "support_note": "Please include the app name, your iOS version and your device model so we can help faster.",
+    "footer": "© 2026 · All apps process your data on your device."
+  },
+  "ja": {
+    "title": "iOSアプリ – KaruiRoll・KigenVault・KuroScan",
+    "description": "すべて端末内で動く小さなiPhoneアプリ3本：KaruiRoll、KigenVault、KuroScan。広告なし・アカウント不要・Proは買い切り。",
+    "hero_title": "データをiPhoneの中だけで扱う、小さなアプリたち",
+    "hero_lead": "アカウント不要・広告なし・トラッキングなし。それぞれ1つの課題をしっかり解決し、Proは買い切りです。",
+    "badge_local": "100% 端末内処理",
+    "badge_ads": "広告なし",
+    "badge_once": "買い切り",
+    "badge_ios": "iOS 17以降",
+    "view": "アプリ紹介ページへ",
+    "privacy": "プライバシーポリシー",
+    "terms": "利用規約",
+    "kr_rank": "主力 #1",
+    "kr_tagline": "写真スワイプ整理＆端末内の重複・スクショクリーナー",
+    "kr_desc": "左スワイプで削除、右スワイプで残す。重複写真・スクリーンショット・大きな動画をiPhoneの中で見つけ、空けられる容量を表示します。削除した写真は30日間「最近削除した項目」に残ります。",
+    "kv_rank": "#2",
+    "kv_tagline": "端末内Vision OCRで読み取る保証書＆解約期限ガード",
+    "kv_desc": "レシートや保証書をカメラで読み取り。日付は端末内で認識し、保証期間の終了や契約の解約期限が来る前にお知らせします。",
+    "ks_rank": "#3",
+    "ks_tagline": "オフラインPDFスキャン＆焼き込み黒塗り・斜め透かし・署名",
+    "ks_desc": "紙の書類をPDFにし、黒塗りをページ画像に焼き込んで新しいファイルとして書き出します。書き出し後に自動で確認し、テキスト層・注釈・メタデータが0件かを表示します。共有前にプレビューをご自身でご確認ください。斜め透かしと手書き署名も使えます。",
+    "support_title": "サポート",
+    "support_text": "ご質問・ご意見・不具合のご報告はこちらまで：",
+    "support_note": "アプリ名・iOSのバージョン・機種を書いていただくとスムーズです。",
+    "footer": "© 2026 · すべてのアプリはデータを端末内で処理します。"
+  },
+  "de": {
+    "title": "iOS-Apps – KaruiRoll, KigenVault, KuroScan",
+    "description": "Drei kleine iPhone-Apps, die zu 100 % auf deinem Gerät arbeiten: KaruiRoll, KigenVault und KuroScan. Keine Werbung, kein Konto, Pro als Einmalkauf.",
+    "hero_title": "Kleine iPhone-Apps, die deine Daten auf dem iPhone lassen",
+    "hero_lead": "Kein Konto, keine Werbung, kein Tracking. Jede App löst eine Aufgabe richtig gut, und Pro ist ein Einmalkauf.",
+    "badge_local": "100 % auf dem Gerät",
+    "badge_ads": "Keine Werbung",
+    "badge_once": "Einmalkauf",
+    "badge_ios": "iOS 17+",
+    "view": "Zur App-Seite",
+    "privacy": "Datenschutzerklärung",
+    "terms": "Nutzungsbedingungen",
+    "kr_rank": "HAUPTAPP #1",
+    "kr_tagline": "Fotos per Wischen ordnen & Duplikate / Screenshots auf dem Gerät aufräumen",
+    "kr_desc": "Nach links wischen zum Löschen, nach rechts zum Behalten. KaruiRoll findet doppelte Fotos, Screenshots und große Videos auf deinem iPhone und zeigt, wie viel Speicher du freigeben kannst. Gelöschte Fotos bleiben 30 Tage in „Zuletzt gelöscht“.",
+    "kv_rank": "#2",
+    "kv_tagline": "Garantie- & Kündigungsfristen-Wächter mit Vision-OCR auf dem Gerät",
+    "kv_desc": "Scanne Kassenbons und Garantiekarten mit der Kamera. KigenVault liest die Daten auf deinem Gerät und erinnert dich, bevor eine Garantie endet oder eine Kündigungsfrist abläuft.",
+    "ks_rank": "#3",
+    "ks_tagline": "Offline-PDF-Scanner mit eingebrannter Schwärzung, diagonalem Wasserzeichen & Unterschrift",
+    "ks_desc": "Scannen Sie Papierdokumente als PDF, malen Sie Schwärzungen in das Seitenbild und exportieren Sie eine neue Datei. KuroScan prüft den Export anschließend und zeigt, ob Textebene, Anmerkungen und Metadaten 0 sind. Bitte prüfen Sie die Vorschau vor dem Teilen selbst. Optional mit diagonalem Wasserzeichen und handschriftlicher Unterschrift.",
+    "support_title": "Support",
+    "support_text": "Fragen, Feedback oder Fehlermeldungen bitte per E-Mail an",
+    "support_note": "Bitte nenne den App-Namen, deine iOS-Version und dein Gerätemodell, damit wir schneller helfen können.",
+    "footer": "© 2026 · Alle Apps verarbeiten deine Daten auf deinem Gerät."
+  },
+  "fr": {
+    "title": "Apps iOS – KaruiRoll, KigenVault, KuroScan",
+    "description": "Trois petites apps iPhone qui fonctionnent à 100 % sur votre appareil : KaruiRoll, KigenVault et KuroScan. Sans publicité, sans compte, Pro en achat unique.",
+    "hero_title": "De petites apps iPhone qui gardent vos données sur votre iPhone",
+    "hero_lead": "Sans compte, sans publicité, sans suivi. Chaque app résout bien une seule tâche, et Pro est un achat unique.",
+    "badge_local": "100 % sur l’appareil",
+    "badge_ads": "Sans publicité",
+    "badge_once": "Achat unique",
+    "badge_ios": "iOS 17+",
+    "view": "Voir la page de l’app",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d’utilisation",
+    "kr_rank": "APP PHARE #1",
+    "kr_tagline": "Tri de photos par balayage et nettoyage des doublons / captures sur l’appareil",
+    "kr_desc": "Balayez vers la gauche pour supprimer, vers la droite pour garder. KaruiRoll repère les photos en double, les captures d’écran et les grosses vidéos sur votre iPhone et indique l’espace que vous pouvez libérer. Les photos supprimées restent 30 jours dans « Supprimés récemment ».",
+    "kv_rank": "#2",
+    "kv_tagline": "Gardien des garanties et délais de résiliation avec OCR Vision sur l’appareil",
+    "kv_desc": "Scannez tickets et cartes de garantie avec l’appareil photo. KigenVault lit les dates sur votre appareil et vous prévient avant la fin d’une garantie ou d’un délai de résiliation.",
+    "ks_rank": "#3",
+    "ks_tagline": "Scanner PDF hors ligne avec masquage incrusté, filigrane en diagonale et signature",
+    "ks_desc": "Numérisez vos documents papier en PDF, peignez les masquages dans l’image de la page et exportez un nouveau fichier. KuroScan vérifie ensuite l’export et indique si la couche de texte, les annotations et les métadonnées sont à 0. Vérifiez vous-même l’aperçu avant le partage. Filigrane en diagonale et signature manuscrite en option.",
+    "support_title": "Assistance",
+    "support_text": "Questions, remarques ou signalement de bug : écrivez-nous à",
+    "support_note": "Indiquez le nom de l’app, votre version d’iOS et votre modèle d’appareil pour une aide plus rapide.",
+    "footer": "© 2026 · Toutes les apps traitent vos données sur votre appareil."
+  }
+};
+(function () {
+  var KEY = "portfolio_lang";
+  var APP_KEYS = ["karuiroll_lang", "kv_lang", "kuroscan_lang"];
+  function supported(l) { return l && Object.prototype.hasOwnProperty.call(I18N, l); }
+  function pick() {
+    var q = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+    if (supported(q)) return q;
+    try { var s = localStorage.getItem(KEY); if (supported(s)) return s; } catch (e) {}
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+    for (var i = 0; list.length > i; i++) {
+      var code = String(list[i] || "").slice(0, 2).toLowerCase();
+      if (supported(code)) return code;
+    }
+    return "en";
+  }
+  var lang = pick();
+  function withLang(href, l) {
+    var hash = "", base = href;
+    var h = base.indexOf("#");
+    if (h >= 0) { hash = base.slice(h); base = base.slice(0, h); }
+    base = base.replace(/([?&])lang=[^&]*&?/, "$1").replace(/[?&]$/, "");
+    return base + (base.indexOf("?") >= 0 ? "&" : "?") + "lang=" + l + hash;
+  }
+  function apply(l) {
+    var d = I18N[l];
+    if (!d) return;
+    lang = l;
+    document.documentElement.lang = l;
+    document.title = d.title;
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", d.description);
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      if (d[k] !== undefined) el.textContent = d[k];
+    });
+    document.querySelectorAll(".langs button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false");
+    });
+    document.querySelectorAll("a[data-keeplang]").forEach(function (a) {
+      a.setAttribute("href", withLang(a.getAttribute("data-href") || a.getAttribute("href"), l));
+      if (!a.getAttribute("data-href")) a.setAttribute("data-href", a.getAttribute("href").replace(/[?&]lang=[a-z]+/, ""));
+    });
+    try {
+      localStorage.setItem(KEY, l);
+      // KaruiRoll pages read only localStorage (same origin), so mirror the choice for them.
+      APP_KEYS.forEach(function (k) { localStorage.setItem(k, l); });
+    } catch (e) {}
+    if (window.history && history.replaceState) {
+      try { history.replaceState(null, "", withLang(location.pathname + location.search, l) + location.hash); } catch (e) {}
+    }
+  }
+  document.querySelectorAll(".langs button").forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.getAttribute("data-lang")); });
+  });
+  apply(lang);
+})();
+</script>
+</body>
+</html>

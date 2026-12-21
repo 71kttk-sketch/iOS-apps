@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-l="ja">KuroScan – 完全オフラインの焼き込み黒塗りPDFスキャナー</title>
+<title data-l="en">KuroScan – Offline burn-in redaction PDF scanner</title>
+<title data-l="de">KuroScan – Offline-PDF-Scanner mit eingebrannter Schwärzung</title>
+<title data-l="fr">KuroScan – Scanner PDF hors-ligne avec masquage incrusté</title>
+<meta name="theme-color" content="#1c1d23">
+<meta property="og:title" content="KuroScan">
+<meta property="og:image" content="assets/icon-192.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+:root{--bg:#f4f4f6;--card:#ffffff;--fg:#1b1c22;--muted:#5a5d68;--line:#dcdde3;--dark:#1c1d23;--emerald:#128a5f;--crimson:#b91c3a;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);line-height:1.7;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--emerald)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.2rem;color:var(--fg);text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:9px}
+nav.top a{margin-left:14px;text-decoration:none;color:var(--muted);font-size:.95rem}
+.langs{display:flex;gap:6px}
+.langs button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:.9rem}
+.langs button[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff;font-weight:700}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center;padding:36px 0 28px}
+.hero img{width:100%;max-width:260px;border-radius:56px;justify-self:center;box-shadow:0 20px 60px rgba(20,20,30,.25)}
+h1{font-size:2.3rem;line-height:1.25;margin:.2em 0}
+.lead{font-size:1.15rem;color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.badges span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 12px;font-size:.88rem;color:var(--dark)}
+h2{margin-top:2.2em;font-size:1.5rem}
+h3{font-size:1.05rem;margin:.2em 0 .4em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card p{margin:0;color:var(--muted)}
+.demo{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.page{position:relative;width:200px;height:270px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 16px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.page i{display:block;height:8px;border-radius:4px;background:#c9cbd2;margin:12px 0}
+.page b{display:block;height:16px;border-radius:3px;background:#0a0a0c;margin:10px 0}
+.page .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:rotate(-35deg);color:rgba(185,28,58,.45);font-weight:700;font-size:.85rem;text-align:center;pointer-events:none}
+.checks{list-style:none;padding:0}
+.checks li{padding:6px 0}
+.checks li::before{content:"✓ ";color:var(--emerald);font-weight:700}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:.95rem}
+th{background:#ececf0}
+.notice{border-left:4px solid var(--crimson);background:#fff;padding:12px 16px;border-radius:8px;margin:12px 0}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+footer{margin-top:48px;padding:24px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer a{margin-right:14px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero img{max-width:180px}h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="index.html" data-keep="index.html"><img src="assets/icon-192.png" alt="KuroScan icon">KuroScan</a>
+<nav class="top"><div data-l="ja" hidden><a href="index.html" data-keep="index.html">ホーム</a><a href="privacy.html" data-keep="privacy.html">プライバシー</a><a href="terms.html" data-keep="terms.html">利用規約</a></div><div data-l="en" hidden><a href="index.html" data-keep="index.html">Home</a><a href="privacy.html" data-keep="privacy.html">Privacy</a><a href="terms.html" data-keep="terms.html">Terms</a></div><div data-l="de" hidden><a href="index.html" data-keep="index.html">Start</a><a href="privacy.html" data-keep="privacy.html">Datenschutz</a><a href="terms.html" data-keep="terms.html">Nutzungsbedingungen</a></div><div data-l="fr" hidden><a href="index.html" data-keep="index.html">Accueil</a><a href="privacy.html" data-keep="privacy.html">Confidentialité</a><a href="terms.html" data-keep="terms.html">Conditions</a></div></nav>
+<div class="langs" role="group" aria-label="Language"><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="de">DE</button><button type="button" data-lang="fr">FR</button></div>
+</header>
+<div data-l="ja" hidden>
+<section class="hero"><div>
+<h1>スキャンして、焼き込んで黒塗り。完全オフライン。</h1>
+<p class="lead">KuroScanは、書類スキャンから画像として焼き込む黒塗り、提出先限定の斜め透かし、手書き署名までをiPhoneの中だけで完結する買い切りPDFスキャナーです。</p>
+<div class="badges"><span>完全オフライン</span><span>データ収集なし</span><span>広告なし</span><span>買い切り ¥1,500</span><span>日本語・英語・ドイツ語・フランス語</span></div>
+</div><img src="assets/icon-192.png" alt="KuroScan"></section>
+<div class="demo"><div class="page"><i></i><b></b><i></i><b></b><i></i><b></b><i></i><div class="wm">提出先限定・複製禁止</div></div></div>
+<h2>iPhone標準の黒塗りでは不安な理由</h2>
+<div class="grid">
+<div class="card"><h3>半透明マーカーは透ける</h3><p>標準マークアップの黒マーカーは半透明のため、明るさやコントラストを上げると下の文字が読めることがあります。</p></div>
+<div class="card"><h3>PDFの黒い四角は剥がせる</h3><p>上に乗せただけの注釈は、削除・移動やテキストコピーで下の情報が取り出せます。</p></div>
+<div class="card"><h3>隠れたテキスト層</h3><p>検索用のOCRテキスト層が残っていると、見た目が黒くても文字を抽出できます。</p></div>
+<div class="card"><h3>メタデータの漏洩</h3><p>位置情報や作成者などのEXIF・PDFメタデータがそのまま相手に渡ることがあります。</p></div>
+</div>
+<h2>KuroScanの解決策</h2>
+<ul class="checks"><li>各ページを画像として描き直し、黒塗り部分を不透明なピクセルで上書き</li><li>テキスト層・注釈・フォーム・メタデータを持たない新しいPDF／JPEGを生成</li><li>書き出し直後に自動検証し、「テキスト層 0 件・注釈 0 件・メタデータ 0 件」を表示</li><li>提出先限定の斜め透かしと手書き署名もピクセルに焼き込み</li><li>端末内の文字認識でIBAN・電話番号・メール・12桁番号などの候補を提案（最終確認はお客様ご自身で）</li></ul>
+<h2>無料版とPro</h2>
+<table><tr><th>機能</th><th>無料</th><th>Pro（買い切り）</th></tr>
+<tr><td>スキャン・PDF／写真の読み込み</td><td>累計5件まで</td><td>無制限</td></tr>
+<tr><td>焼き込み黒塗り＋安全検証レポート</td><td>○（200 dpi・単ページ）</td><td>○（複数ページ結合・300 dpi）</td></tr>
+<tr><td>提出先限定の斜め透かし</td><td>プレビューのみ</td><td>○</td></tr>
+<tr><td>手書き署名</td><td>プレビューのみ</td><td>○</td></tr>
+<tr><td>機密候補の自動検出</td><td>1件目のみお試し</td><td>無制限</td></tr>
+<tr><td>Face ID金庫ロック</td><td>—</td><td>○</td></tr>
+<tr><td>保存済み書類の閲覧・削除・再共有</td><td>常に可能</td><td>常に可能</td></tr></table>
+<p>価格：日本 ¥1,500 ／ ユーロ圏 €9.99 ／ 英国 £8.99。サブスクリプションはありません。</p>
+<h2>よくある質問</h2>
+<details><summary>書類はどこかに送信されますか？</summary><p>いいえ。スキャン、文字認識、黒塗り、書き出しはすべて端末内で行われ、KuroScanはネットワーク通信を行いません。</p></details>
+<details><summary>黒塗りした部分は復元できますか？</summary><p>書き出したファイルでは、黒塗り部分はピクセルそのものが置き換えられ、元の文字情報は含まれません。共有前にプレビューと検証結果をご確認ください。</p></details>
+<details><summary>手書き署名は法的な電子署名になりますか？</summary><p>手書き署名は見た目のサインを焼き込むもので、簡易電子署名（SES相当）です。eIDASの適格電子署名（QES）ではありません。</p></details>
+<details><summary>どんな書類でも黒塗りしてよいですか？</summary><p>黒塗りすることが法的に許される写しに、提出先のルールに従ってご利用ください。公文書などの違法な改ざんには使用できません。</p></details>
+<h2>サポート</h2><p>お問い合わせ：<a href="mailto:c95277030@gmail.com">c95277030@gmail.com</a></p>
+<div class="notice">KuroScanは、法令・提出先ルールに沿った適法な個人情報保護（マスキング・転用防止透かし）のためのツールです。いかなる公的機関・公的サービスとも関係ありません。</div>
+<footer><a href="privacy.html" data-keep="privacy.html">プライバシーポリシー</a><a href="terms.html" data-keep="terms.html">利用規約</a><a href="mailto:c95277030@gmail.com">c95277030@gmail.com</a><p>KuroScanはいかなる公的機関・公的サービスとも関係ありません。</p></footer>
+</div>
+<div data-l="en" hidden>
+<section class="hero"><div>
+<h1>Scan. Burn in the redaction. Fully offline.</h1>
+<p class="lead">KuroScan is a one-time-purchase PDF scanner that handles scanning, burn-in redaction flattened into the page image, submission-only diagonal watermarks and handwritten signatures entirely on your iPhone.</p>
+<div class="badges"><span>Fully offline</span><span>Data Not Collected</span><span>No ads</span><span>One-time £8.99 / €9.99</span><span>English · 日本語 · Deutsch · Français</span></div>
+</div><img src="assets/icon-192.png" alt="KuroScan"></section>
+<div class="demo"><div class="page"><i></i><b></b><i></i><b></b><i></i><b></b><i></i><div class="wm">COPY – FOR VERIFICATION ONLY</div></div></div>
+<h2>Why standard black markup is risky</h2>
+<div class="grid">
+<div class="card"><h3>Translucent highlighters</h3><p>The black marker in standard markup is semi-transparent, so raising exposure or contrast can reveal the text underneath.</p></div>
+<div class="card"><h3>PDF boxes can be removed</h3><p>A black rectangle added as an annotation can be deleted or moved, and the text below can be copied.</p></div>
+<div class="card"><h3>Hidden text layers</h3><p>A searchable OCR text layer can remain inside the PDF even when the page looks blacked out.</p></div>
+<div class="card"><h3>Metadata leaks</h3><p>EXIF/PDF metadata such as location or author can travel with the file.</p></div>
+</div>
+<h2>How KuroScan solves it</h2>
+<ul class="checks"><li>Redraws every page as an image and overwrites redacted areas with opaque pixels</li><li>Creates a brand-new PDF/JPEG with no text layer, annotations, form fields or metadata</li><li>Automatically verifies the result and shows “text layer 0 · annotations 0 · metadata 0”</li><li>Burns submission-only diagonal watermarks and handwritten signatures into the pixels</li><li>On-device text recognition suggests IBANs, phone numbers, emails and 12-digit numbers (always confirm yourself)</li></ul>
+<h2>Free vs Pro</h2>
+<table><tr><th>Feature</th><th>Free</th><th>Pro (one-time)</th></tr>
+<tr><td>Scan, import PDF/photos</td><td>5 documents in total</td><td>Unlimited</td></tr>
+<tr><td>Burn-in redaction + safety report</td><td>Yes (200 dpi, single page)</td><td>Yes (merged multi-page, 300 dpi)</td></tr>
+<tr><td>Submission-only diagonal watermark</td><td>Preview only</td><td>Yes</td></tr>
+<tr><td>Handwritten signature</td><td>Preview only</td><td>Yes</td></tr>
+<tr><td>Sensitive-data suggestions</td><td>First document only</td><td>Unlimited</td></tr>
+<tr><td>Face ID vault lock</td><td>—</td><td>Yes</td></tr>
+<tr><td>View, delete, re-share saved documents</td><td>Always</td><td>Always</td></tr></table>
+<p>Price: UK £8.99 / eurozone €9.99 / Japan ¥1,500. No subscription.</p>
+<h2>FAQ</h2>
+<details><summary>Are my documents uploaded anywhere?</summary><p>No. Scanning, text recognition, redaction and export all happen on the device. KuroScan makes no network requests.</p></details>
+<details><summary>Can a redaction be reversed?</summary><p>In the exported file the redacted pixels are replaced and the original text is not included. Always check the preview and verification result before sharing.</p></details>
+<details><summary>Is the handwritten signature a legal electronic signature?</summary><p>It is a visual mark burned into the page, comparable to a simple electronic signature (SES). It is not a qualified electronic signature (QES) under eIDAS.</p></details>
+<details><summary>Can I redact any document?</summary><p>Only use it on copies you are legally allowed to redact, following the recipient’s rules. Never use it to unlawfully alter official documents.</p></details>
+<h2>Support</h2><p>Contact: <a href="mailto:c95277030@gmail.com">c95277030@gmail.com</a></p>
+<div class="notice">KuroScan is a tool for lawful privacy protection (masking and anti-reuse watermarks) in line with applicable laws and the recipient’s rules. It is not affiliated with any government body or public service.</div>
+<footer><a href="privacy.html" data-keep="privacy.html">Privacy Policy</a><a href="terms.html" data-keep="terms.html">Terms of Use</a><a href="mailto:c95277030@gmail.com">c95277030@gmail.com</a><p>KuroScan is not affiliated with any government body or public service.</p></footer>
+</div>
+<div data-l="de" hidden>
+<section class="hero"><div>
+<h1>Scannen. Schwärzung einbrennen. Komplett offline.</h1>
+<p class="lead">KuroScan ist ein PDF-Scanner zum Einmalkauf: Scannen, Einbrennen von Schwärzungen in das Seitenbild, diagonale Wasserzeichen „nur zur Vorlage“ und handschriftliche Unterschriften – alles direkt auf dem iPhone.</p>
+<div class="badges"><span>Komplett offline</span><span>Keine Datenerhebung</span><span>Keine Werbung</span><span>Einmalkauf 9,99 €</span><span>Deutsch · English · Français · 日本語</span></div>
+</div><img src="assets/icon-192.png" alt="KuroScan"></section>
+<div class="demo"><div class="page"><i></i><b></b><i></i><b></b><i></i><b></b><i></i><div class="wm">KOPIE – NUR ZUR PRÜFUNG</div></div></div>
+<h2>Warum normales schwarzes Markieren riskant ist</h2>
+<div class="grid">
+<div class="card"><h3>Halbtransparente Marker</h3><p>Der schwarze Marker der Standard-Markup-Funktion ist halbtransparent. Mit mehr Belichtung oder Kontrast kann der Text darunter sichtbar werden.</p></div>
+<div class="card"><h3>PDF-Kästen lassen sich entfernen</h3><p>Ein als Anmerkung eingefügtes schwarzes Rechteck kann gelöscht oder verschoben werden; der Text darunter lässt sich kopieren.</p></div>
+<div class="card"><h3>Versteckte Textebene</h3><p>Eine durchsuchbare OCR-Textebene kann im PDF bleiben, auch wenn die Seite geschwärzt aussieht.</p></div>
+<div class="card"><h3>Metadaten-Lecks</h3><p>EXIF-/PDF-Metadaten wie Standort oder Autor können mit der Datei weitergegeben werden.</p></div>
+</div>
+<h2>So löst KuroScan das</h2>
+<ul class="checks"><li>Zeichnet jede Seite als Bild neu und überschreibt geschwärzte Bereiche mit deckenden Pixeln</li><li>Erzeugt ein brandneues PDF/JPEG ohne Textebene, Anmerkungen, Formularfelder oder Metadaten</li><li>Prüft das Ergebnis automatisch und zeigt „Textebene 0 · Anmerkungen 0 · Metadaten 0“</li><li>Brennt diagonale Wasserzeichen und handschriftliche Unterschriften in die Pixel ein</li><li>Texterkennung auf dem Gerät schlägt IBAN, Telefonnummern, E-Mails und 12-stellige Nummern vor (bitte immer selbst prüfen)</li></ul>
+<h2>Kostenlos vs. Pro</h2>
+<table><tr><th>Funktion</th><th>Kostenlos</th><th>Pro (Einmalkauf)</th></tr>
+<tr><td>Scannen, PDF/Fotos importieren</td><td>Insgesamt 5 Dokumente</td><td>Unbegrenzt</td></tr>
+<tr><td>Eingebrannte Schwärzung + Prüfbericht</td><td>Ja (200 dpi, Einzelseite)</td><td>Ja (mehrseitig zusammengeführt, 300 dpi)</td></tr>
+<tr><td>Diagonales Wasserzeichen</td><td>Nur Vorschau</td><td>Ja</td></tr>
+<tr><td>Handschriftliche Unterschrift</td><td>Nur Vorschau</td><td>Ja</td></tr>
+<tr><td>Vorschläge für sensible Daten</td><td>Nur beim ersten Dokument</td><td>Unbegrenzt</td></tr>
+<tr><td>Face-ID-Tresorsperre</td><td>—</td><td>Ja</td></tr>
+<tr><td>Gespeicherte Dokumente ansehen, löschen, erneut teilen</td><td>Immer</td><td>Immer</td></tr></table>
+<p>Preis: Eurozone 9,99 € / UK £8.99 / Japan ¥1.500. Kein Abonnement.</p>
+<h2>FAQ</h2>
+<details><summary>Werden meine Dokumente hochgeladen?</summary><p>Nein. Scannen, Texterkennung, Schwärzen und Export erfolgen auf dem Gerät. KuroScan stellt keine Netzwerkanfragen.</p></details>
+<details><summary>Kann eine Schwärzung rückgängig gemacht werden?</summary><p>In der exportierten Datei sind die geschwärzten Pixel ersetzt und der ursprüngliche Text ist nicht enthalten. Prüfen Sie vor dem Teilen immer Vorschau und Prüfergebnis.</p></details>
+<details><summary>Ist die handschriftliche Unterschrift eine rechtsgültige elektronische Signatur?</summary><p>Sie ist ein sichtbares Zeichen, das in die Seite eingebrannt wird, vergleichbar mit einer einfachen elektronischen Signatur (SES). Sie ist keine qualifizierte elektronische Signatur (QES) nach eIDAS.</p></details>
+<details><summary>Darf ich jedes Dokument schwärzen?</summary><p>Nutzen Sie die App nur für Kopien, deren Schwärzung Ihnen rechtlich erlaubt ist, und beachten Sie die Vorgaben des Empfängers (z. B. Hinweise zum Kopieren des Personalausweises). Niemals zur rechtswidrigen Veränderung amtlicher Dokumente verwenden.</p></details>
+<h2>Support</h2><p>Kontakt: <a href="mailto:c95277030@gmail.com">c95277030@gmail.com</a></p>
+<div class="notice">KuroScan ist ein Werkzeug für rechtmäßigen Datenschutz (Schwärzen und Wasserzeichen gegen Weiterverwendung) im Rahmen geltender Gesetze und der Vorgaben des Empfängers. Es steht in keiner Verbindung zu Behörden oder staatlichen Diensten.</div>
+<footer><a href="privacy.html" data-keep="privacy.html">Datenschutzerklärung</a><a href="terms.html" data-keep="terms.html">Nutzungsbedingungen</a><a href="mailto:c95277030@gmail.com">c95277030@gmail.com</a><p>KuroScan steht in keiner Verbindung zu Behörden oder staatlichen Diensten.</p></footer>
+</div>
+<div data-l="fr" hidden>
+<section class="hero"><div>
+<h1>Scannez. Incrustez le masquage. Entièrement hors-ligne.</h1>
+<p class="lead">KuroScan est un scanner PDF en achat unique : scan, masquage incrusté dans l’image de la page, filigrane en diagonale réservé au destinataire et signature manuscrite, entièrement sur votre iPhone.</p>
+<div class="badges"><span>Entièrement hors-ligne</span><span>Aucune donnée collectée</span><span>Sans publicité</span><span>Achat unique 9,99 €</span><span>Français · English · Deutsch · 日本語</span></div>
+</div><img src="assets/icon-192.png" alt="KuroScan"></section>
+<div class="demo"><div class="page"><i></i><b></b><i></i><b></b><i></i><b></b><i></i><div class="wm">POUR LOCATION UNIQUEMENT</div></div></div>
+<h2>Pourquoi le surlignage noir standard est risqué</h2>
+<div class="grid">
+<div class="card"><h3>Marqueurs semi-transparents</h3><p>Le marqueur noir de l’annotation standard est semi-transparent : en augmentant l’exposition ou le contraste, le texte dessous peut réapparaître.</p></div>
+<div class="card"><h3>Les cadres PDF peuvent être retirés</h3><p>Un rectangle noir ajouté comme annotation peut être supprimé ou déplacé, et le texte dessous copié.</p></div>
+<div class="card"><h3>Couche de texte cachée</h3><p>Une couche de texte OCR peut rester dans le PDF même si la page semble masquée.</p></div>
+<div class="card"><h3>Fuites de métadonnées</h3><p>Des métadonnées EXIF/PDF comme la position ou l’auteur peuvent accompagner le fichier.</p></div>
+</div>
+<h2>La solution KuroScan</h2>
+<ul class="checks"><li>Redessine chaque page en image et remplace les zones masquées par des pixels opaques</li><li>Crée un tout nouveau PDF/JPEG sans couche de texte, annotation, champ de formulaire ni métadonnée</li><li>Vérifie automatiquement le résultat et affiche « couche de texte 0 · annotations 0 · métadonnées 0 »</li><li>Incruste dans les pixels le filigrane en diagonale et la signature manuscrite</li><li>La reconnaissance de texte sur l’appareil suggère IBAN, téléphones, e-mails et numéros à 12 chiffres (vérifiez toujours vous-même)</li></ul>
+<h2>Gratuit vs Pro</h2>
+<table><tr><th>Fonction</th><th>Gratuit</th><th>Pro (achat unique)</th></tr>
+<tr><td>Scan, import PDF/photos</td><td>5 documents au total</td><td>Illimité</td></tr>
+<tr><td>Masquage incrusté + rapport de sécurité</td><td>Oui (200 ppp, page unique)</td><td>Oui (multipages fusionnés, 300 ppp)</td></tr>
+<tr><td>Filigrane en diagonale</td><td>Aperçu uniquement</td><td>Oui</td></tr>
+<tr><td>Signature manuscrite</td><td>Aperçu uniquement</td><td>Oui</td></tr>
+<tr><td>Suggestions de données sensibles</td><td>Premier document seulement</td><td>Illimité</td></tr>
+<tr><td>Verrouillage du coffre par Face ID</td><td>—</td><td>Oui</td></tr>
+<tr><td>Consulter, supprimer, repartager les documents</td><td>Toujours</td><td>Toujours</td></tr></table>
+<p>Prix : zone euro 9,99 € / Royaume-Uni £8.99 / Japon ¥1 500. Sans abonnement.</p>
+<h2>FAQ</h2>
+<details><summary>Mes documents sont-ils envoyés quelque part ?</summary><p>Non. Le scan, la reconnaissance de texte, le masquage et l’export se font sur l’appareil. KuroScan n’effectue aucune requête réseau.</p></details>
+<details><summary>Un masquage peut-il être annulé ?</summary><p>Dans le fichier exporté, les pixels masqués sont remplacés et le texte d’origine n’est pas inclus. Vérifiez toujours l’aperçu et le résultat de vérification avant de partager.</p></details>
+<details><summary>La signature manuscrite est-elle une signature électronique légale ?</summary><p>C’est une marque visuelle incrustée dans la page, comparable à une signature électronique simple (SES). Ce n’est pas une signature électronique qualifiée (QES) au sens d’eIDAS.</p></details>
+<details><summary>Puis-je masquer n’importe quel document ?</summary><p>Utilisez l’app uniquement sur des copies que vous êtes légalement autorisé à masquer, en respectant les règles du destinataire. Ne l’utilisez jamais pour altérer illégalement des documents officiels.</p></details>
+<h2>Assistance</h2><p>Contact : <a href="mailto:c95277030@gmail.com">c95277030@gmail.com</a></p>
+<div class="notice">KuroScan est un outil de protection licite de la vie privée (masquage et filigrane anti-réutilisation), dans le respect des lois applicables et des règles du destinataire. Il n’est affilié à aucun organisme public ni service de l’État.</div>
+<footer><a href="privacy.html" data-keep="privacy.html">Politique de confidentialité</a><a href="terms.html" data-keep="terms.html">Conditions d’utilisation</a><a href="mailto:c95277030@gmail.com">c95277030@gmail.com</a><p>KuroScan n’est affilié à aucun organisme public ni service de l’État.</p></footer>
+</div>
+</div>
+<script>
+(function(){
+  var LANGS=['ja','en','de','fr'];
+  function pick(){
+    var q=new URLSearchParams(location.search).get('lang');
+    if(q&&LANGS.indexOf(q)>=0)return q;
+    try{var s=localStorage.getItem('kuroscan_lang');if(s&&LANGS.indexOf(s)>=0)return s;}catch(e){}
+    var n=(navigator.language||'en').slice(0,2);
+    return LANGS.indexOf(n)>=0?n:'en';
+  }
+  function apply(l){
+    document.documentElement.lang=l;
+    document.querySelectorAll('[data-l]').forEach(function(el){el.hidden=el.getAttribute('data-l')!==l;});
+    document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false');});
+    var t=document.querySelector('title[data-l="'+l+'"]'); if(t)document.title=t.textContent;
+    document.querySelectorAll('a[data-keep]').forEach(function(a){var u=a.getAttribute('data-keep');a.href=u+(u.indexOf('?')>=0?'&':'?')+'lang='+l;});
+    try{localStorage.setItem('kuroscan_lang',l);}catch(e){}
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    apply(pick());
+    document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){
+      apply(b.dataset.lang);
+      var u=new URL(location.href);u.searchParams.set('lang',b.dataset.lang);history.replaceState(null,'',u);
+    });});
+  });
+})();
+</script>
+</body>
+</html>

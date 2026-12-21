@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KaruiRoll – Swipe to tidy your photo library</title>
+<meta name="description" content="KaruiRoll helps you tidy your photo library by swiping. 100% on-device duplicate and screenshot cleanup, no account, no ads, one-time purchase.">
+<meta name="theme-color" content="#0e8f9a">
+<meta property="og:title" content="KaruiRoll">
+<meta property="og:image" content="assets/icon-192.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+:root{--bg:#f4fbfb;--panel:#ffffff;--card:#ffffff;--teal:#0e8f9a;--teal2:#0a6f7a;--coral:#ff6f61;--fg:#12313a;--muted:#4f6b73;--line:#cfe6e8;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);line-height:1.7;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--teal2)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.2rem;color:var(--fg);text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:9px}
+.langs{display:flex;gap:6px}
+.langs button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:.9rem}
+.langs button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center;padding:36px 0 28px}
+.hero img{width:100%;max-width:260px;border-radius:56px;justify-self:center;box-shadow:0 20px 60px rgba(14,111,122,.25)}
+h1{font-size:2.3rem;line-height:1.25;margin:.2em 0}
+.lead{font-size:1.15rem;color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.badges span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 12px;font-size:.88rem;color:var(--teal2)}
+h2{margin-top:2.2em;font-size:1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{margin:.1em 0 .4em;font-size:1.05rem;color:var(--teal2)}
+.card p{margin:0;color:var(--muted)}
+.demo{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.demo div{flex:1 1 180px;max-width:240px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;font-weight:600}
+.demo .l{border-color:var(--coral);color:var(--coral)}
+.demo .r{border-color:var(--teal);color:var(--teal2)}
+.price{background:linear-gradient(135deg,#e6f7f8,#ffffff);border:1px solid var(--teal);border-radius:var(--radius);padding:22px;display:grid;gap:8px}
+.price .big{font-size:1.6rem;font-weight:800;color:var(--teal2)}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}td:not(:first-child),th:not(:first-child){text-align:center}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+footer{margin-top:48px;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+@media (max-width:700px){.hero{grid-template-columns:1fr}h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="index.html"><img src="assets/icon-192.png" alt="KaruiRoll"><span>KaruiRoll</span></a>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-lang="ja">JA</button><button data-lang="en">EN</button><button data-lang="de">DE</button><button data-lang="fr">FR</button>
+  </div>
+</header>
+<section class="hero">
+  <div>
+    <h1 data-i18n="hero_title"></h1>
+    <p class="lead" data-i18n="hero_lead"></p>
+    <div class="badges"><span data-i18n="b1"></span><span data-i18n="b2"></span><span data-i18n="b3"></span><span data-i18n="b4"></span></div>
+  </div>
+  <img src="assets/icon-192.png" alt="KaruiRoll app icon">
+</section>
+
+<div class="demo">
+  <div class="l" data-i18n="demo_l"></div>
+  <div class="r" data-i18n="demo_r"></div>
+  <div data-i18n="demo_u"></div>
+</div>
+
+<h2 data-i18n="features_title"></h2>
+<div class="grid">
+  <div class="card"><h3 data-i18n="f1t"></h3><p data-i18n="f1d"></p></div>
+  <div class="card"><h3 data-i18n="f2t"></h3><p data-i18n="f2d"></p></div>
+  <div class="card"><h3 data-i18n="f3t"></h3><p data-i18n="f3d"></p></div>
+  <div class="card"><h3 data-i18n="f4t"></h3><p data-i18n="f4d"></p></div>
+  <div class="card"><h3 data-i18n="f5t"></h3><p data-i18n="f5d"></p></div>
+  <div class="card"><h3 data-i18n="f6t"></h3><p data-i18n="f6d"></p></div>
+</div>
+
+<h2 data-i18n="price_title"></h2>
+<div class="price">
+  <div class="big" data-i18n="price_big"></div>
+  <div data-i18n="price_sub"></div>
+  <table>
+    <thead><tr><th data-i18n="th_feature"></th><th data-i18n="th_free"></th><th>Pro</th></tr></thead>
+    <tbody>
+      <tr><td data-i18n="r1"></td><td data-i18n="r1f"></td><td data-i18n="r1p"></td></tr>
+      <tr><td data-i18n="r2"></td><td>✓</td><td>✓</td></tr>
+      <tr><td data-i18n="r3"></td><td data-i18n="r3f"></td><td data-i18n="r3p"></td></tr>
+      <tr><td data-i18n="r4"></td><td>—</td><td>✓</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>FAQ</h2>
+<details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+<details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+<details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+<details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details>
+<details><summary data-i18n="q5"></summary><p data-i18n="a5"></p></details>
+
+<h2 data-i18n="support_title"></h2>
+<p><span data-i18n="support_text"></span> <a href="mailto:c95277030@gmail.com">c95277030@gmail.com</a></p>
+<p data-i18n="disclaimer" class="lead" style="font-size:.95rem"></p>
+<footer>
+  <nav><a href="index.html" data-i18n="nav_home"></a><a href="privacy.html" data-i18n="nav_privacy"></a><a href="terms.html" data-i18n="nav_terms"></a></nav>
+  <div>© 2026 KaruiRoll</div>
+</footer>
+</div>
+<script>
+const I18N = {
+ "en": {
+  "title": "KaruiRoll – Swipe to tidy your photo library",
+  "hero_title": "Swipe left to tidy. Swipe right to keep.",
+  "hero_lead": "KaruiRoll helps you clean up your camera roll in minutes: swipe through photos by month, find duplicates and screenshots on your iPhone, and see how much space you can free. No account, no ads, no subscription.",
+  "b1": "100% on device",
+  "b2": "No account",
+  "b3": "No ads or tracking",
+  "b4": "One-time purchase",
+  "demo_l": "← Swipe left: add to trash queue",
+  "demo_r": "Swipe right: keep →",
+  "demo_u": "↑ Swipe up: favorite",
+  "features_title": "Features",
+  "f1t": "Fast swipe organizing",
+  "f1d": "Review photos and videos month by month, all at once, or revisit memories with On This Day. Undo takes you one step back.",
+  "f2t": "Safe trash queue",
+  "f2d": "Swiped photos are only queued. You review them and confirm, and iOS asks again. Deleted items stay in Recently Deleted for 30 days.",
+  "f3t": "On-device duplicate finder",
+  "f3d": "Apple Vision compares small local thumbnails and groups similar shots. A best shot is suggested automatically.",
+  "f4t": "Smart filters",
+  "f4d": "Large videos, screenshots and blurry candidates, with counts and the space they could free.",
+  "f5t": "Reclaimed-space tracker & widget",
+  "f5d": "See what you freed today, this month and all time, on the Home Screen and Lock Screen.",
+  "f6t": "Private by design",
+  "f6d": "Photos never leave your iPhone. KaruiRoll stores only photo identifiers and your decisions, never copies of your photos.",
+  "price_title": "Clear one-time pricing",
+  "price_big": "Pro: ¥1,500 / €9.99 / £8.99 — one-time purchase",
+  "price_sub": "No subscription, no automatic renewal. The price is shown in the App Store for your country.",
+  "th_feature": "Feature",
+  "th_free": "Free",
+  "r1": "Swipe organizing",
+  "r1f": "50 swipes per day",
+  "r1p": "Unlimited",
+  "r2": "Trash queue, confirmed deletion, reclaimed-space tracker",
+  "r3": "Duplicate / large video / screenshot / blurry results",
+  "r3f": "Preview (counts & size)",
+  "r3p": "Full review & batch queue",
+  "r4": "On This Day, optional iCloud sync of review progress",
+  "q1": "Are my photos uploaded?",
+  "a1": "No. Everything runs on your iPhone with Apple's PhotoKit and Vision frameworks. KaruiRoll has no server, no analytics and no ads.",
+  "q2": "Can I delete photos by accident?",
+  "a2": "Photos you swipe left only go to the trash queue. Deletion happens only after you confirm, and iOS shows its own confirmation dialog. Deleted items can be recovered from Recently Deleted in the Photos app for 30 days.",
+  "q3": "Is Pro a subscription?",
+  "a3": "No. Pro is a single one-time purchase that you can restore on your devices with the same Apple Account.",
+  "q4": "What happens when I reach 50 free swipes?",
+  "a4": "You can continue the next day. The trash queue, deletion and your stats stay available on the free plan.",
+  "q5": "Does it work with Limited Photo Access?",
+  "a5": "Yes. KaruiRoll works with the photos you select, and you can add more photos at any time.",
+  "support_title": "Support",
+  "support_text": "Questions or feedback? Contact us at",
+  "disclaimer": "Storage sizes shown in KaruiRoll are estimates. Actual free space depends on iOS, iCloud Photos settings and when Recently Deleted is emptied.",
+  "nav_home": "Home",
+  "nav_privacy": "Privacy Policy",
+  "nav_terms": "Terms of Use"
+ },
+ "ja": {
+  "title": "KaruiRoll（カルイロール）– スワイプで写真を整理",
+  "hero_title": "左で整理、右で残す。スワイプで写真を軽く。",
+  "hero_lead": "KaruiRollは、月ごとに写真をスワイプして整理し、重複写真やスクリーンショットをiPhoneの中だけで見つけて、解放できる容量を見える化する写真整理アプリです。アカウント不要・広告なし・サブスクなし。",
+  "b1": "完全端末内処理",
+  "b2": "アカウント不要",
+  "b3": "広告・トラッキングなし",
+  "b4": "買い切り",
+  "demo_l": "← 左スワイプ：保留トレイへ",
+  "demo_r": "右スワイプ：残す →",
+  "demo_u": "↑ 上スワイプ：お気に入り",
+  "features_title": "できること",
+  "f1t": "サクサクのスワイプ整理",
+  "f1d": "月別・すべて・「過去の今日」から写真や動画を1枚ずつ確認。取り消すボタンで1手戻せます。",
+  "f2t": "安心の保留トレイ",
+  "f2d": "スワイプした写真はまず保留トレイに入るだけ。内容を確認して確定すると、iOSがもう一度確認します。削除した項目は「最近削除した項目」に30日間残ります。",
+  "f3t": "端末内の重複検出",
+  "f3d": "Apple Visionが端末内の小さなサムネイルを比較し、似た写真をグループ化。ベストショットも自動で提案します。",
+  "f4t": "スマートフィルタ",
+  "f4d": "大容量動画・スクリーンショット・ピンボケ候補を、件数と解放できる容量つきで表示します。",
+  "f5t": "解放容量トラッカー＆ウィジェット",
+  "f5d": "今日・今月・累計で解放した容量を、ホーム画面とロック画面で確認できます。",
+  "f6t": "プライバシー重視の設計",
+  "f6d": "写真がiPhoneの外に出ることはありません。保存するのは写真の識別子と整理結果だけで、写真のコピーは保存しません。",
+  "price_title": "わかりやすい買い切り価格",
+  "price_big": "Pro：¥1,500 / €9.99 / £8.99（買い切り）",
+  "price_sub": "サブスクリプションなし、自動更新なし。価格はお住まいの国のApp Storeに表示されます。",
+  "th_feature": "機能",
+  "th_free": "無料",
+  "r1": "スワイプ整理",
+  "r1f": "1日50枚まで",
+  "r1p": "無制限",
+  "r2": "保留トレイ・確認して削除・解放容量トラッカー",
+  "r3": "重複・大容量動画・スクショ・ピンボケ候補",
+  "r3f": "プレビュー（件数・容量）",
+  "r3p": "一括レビュー＆保留トレイへ追加",
+  "r4": "「過去の今日」・整理状況の任意iCloud同期",
+  "q1": "写真はアップロードされますか？",
+  "a1": "いいえ。すべてAppleのPhotoKitとVisionを使ってiPhoneの中で処理します。KaruiRollにはサーバーも解析ツールも広告もありません。",
+  "q2": "誤って写真を消すことはありますか？",
+  "a2": "左にスワイプした写真は保留トレイに入るだけです。削除は確認した後に行われ、iOS自身の確認ダイアログも表示されます。削除した項目は30日間、写真アプリの「最近削除した項目」から復元できます。",
+  "q3": "Proはサブスクですか？",
+  "a3": "いいえ。Proは一度だけの買い切りで、同じApple Accountの端末で復元できます。",
+  "q4": "無料の50枚に達したらどうなりますか？",
+  "a4": "翌日また続けられます。無料プランでも保留トレイ・削除・統計は引き続き使えます。",
+  "q5": "「選択した写真のみ」でも使えますか？",
+  "a5": "はい。選択した写真で動作し、いつでも写真を追加できます。",
+  "support_title": "サポート",
+  "support_text": "ご質問・ご意見はこちらまで：",
+  "disclaimer": "KaruiRollに表示される容量は推定値です。実際の空き容量は、iOSやiCloud写真の設定、「最近削除した項目」を空にするタイミングによって変わります。",
+  "nav_home": "ホーム",
+  "nav_privacy": "プライバシーポリシー",
+  "nav_terms": "利用規約"
+ },
+ "de": {
+  "title": "KaruiRoll – Fotomediathek per Wischen aufräumen",
+  "hero_title": "Nach links wischen zum Aufräumen. Nach rechts zum Behalten.",
+  "hero_lead": "Mit KaruiRoll räumen Sie Ihre Fotomediathek in Minuten auf: Wischen Sie sich Monat für Monat durch Ihre Fotos, finden Sie Duplikate und Screenshots direkt auf dem iPhone und sehen Sie, wie viel Speicher frei werden kann. Kein Konto, keine Werbung, kein Abo.",
+  "b1": "100 % auf dem Gerät",
+  "b2": "Kein Konto",
+  "b3": "Keine Werbung, kein Tracking",
+  "b4": "Einmalkauf",
+  "demo_l": "← Nach links: zur Löschliste",
+  "demo_r": "Nach rechts: behalten →",
+  "demo_u": "↑ Nach oben: Favorit",
+  "features_title": "Funktionen",
+  "f1t": "Schnelles Sortieren per Wischen",
+  "f1d": "Prüfen Sie Fotos und Videos Monat für Monat, alle auf einmal oder mit „An diesem Tag“. Widerrufen bringt Sie einen Schritt zurück.",
+  "f2t": "Sichere Löschliste",
+  "f2d": "Gewischte Fotos werden nur vorgemerkt. Sie prüfen und bestätigen, und iOS fragt erneut. Gelöschte Objekte bleiben 30 Tage unter „Zuletzt gelöscht“.",
+  "f3t": "Duplikatsuche auf dem Gerät",
+  "f3d": "Apple Vision vergleicht kleine lokale Miniaturen und gruppiert ähnliche Aufnahmen. Ein bestes Foto wird automatisch vorgeschlagen.",
+  "f4t": "Smarte Filter",
+  "f4d": "Große Videos, Screenshots und unscharfe Kandidaten mit Anzahl und möglichem freiem Speicher.",
+  "f5t": "Speicher-Tracker & Widget",
+  "f5d": "Sehen Sie, was Sie heute, diesen Monat und insgesamt freigegeben haben – auf dem Home- und Sperrbildschirm.",
+  "f6t": "Privat by Design",
+  "f6d": "Ihre Fotos verlassen Ihr iPhone nie. KaruiRoll speichert nur Foto-Kennungen und Ihre Entscheidungen, niemals Kopien Ihrer Fotos.",
+  "price_title": "Klarer Einmalkauf-Preis",
+  "price_big": "Pro: ¥1.500 / 9,99 € / 12,99 £ – Einmalkauf",
+  "price_sub": "Kein Abo, keine automatische Verlängerung. Der Preis wird im App Store Ihres Landes angezeigt.",
+  "th_feature": "Funktion",
+  "th_free": "Kostenlos",
+  "r1": "Sortieren per Wischen",
+  "r1f": "50 Wischgesten pro Tag",
+  "r1p": "Unbegrenzt",
+  "r2": "Löschliste, bestätigtes Löschen, Speicher-Tracker",
+  "r3": "Duplikate / große Videos / Screenshots / unscharfe Kandidaten",
+  "r3f": "Vorschau (Anzahl & Größe)",
+  "r3p": "Vollständige Prüfung & Sammelliste",
+  "r4": "„An diesem Tag“, optionaler iCloud-Sync des Fortschritts",
+  "q1": "Werden meine Fotos hochgeladen?",
+  "a1": "Nein. Alles läuft auf Ihrem iPhone mit Apples PhotoKit und Vision. KaruiRoll hat keinen Server, keine Analyse und keine Werbung.",
+  "q2": "Kann ich Fotos versehentlich löschen?",
+  "a2": "Nach links gewischte Fotos landen nur in der Löschliste. Gelöscht wird erst nach Ihrer Bestätigung, und iOS zeigt zusätzlich einen eigenen Bestätigungsdialog. Gelöschte Objekte können 30 Tage lang in der Fotos-App unter „Zuletzt gelöscht“ wiederhergestellt werden.",
+  "q3": "Ist Pro ein Abo?",
+  "a3": "Nein. Pro ist ein einmaliger Kauf, den Sie mit demselben Apple Account auf Ihren Geräten wiederherstellen können.",
+  "q4": "Was passiert nach 50 kostenlosen Wischgesten?",
+  "a4": "Am nächsten Tag können Sie weitermachen. Löschliste, Löschen und Statistiken bleiben im kostenlosen Plan verfügbar.",
+  "q5": "Funktioniert es mit eingeschränktem Fotozugriff?",
+  "a5": "Ja. KaruiRoll arbeitet mit den von Ihnen ausgewählten Fotos, und Sie können jederzeit weitere hinzufügen.",
+  "support_title": "Support",
+  "support_text": "Fragen oder Feedback? Schreiben Sie uns an",
+  "disclaimer": "Die in KaruiRoll angezeigten Speichergrößen sind Schätzungen. Der tatsächlich freie Speicher hängt von iOS, den iCloud-Fotos-Einstellungen und dem Zeitpunkt ab, zu dem „Zuletzt gelöscht“ geleert wird.",
+  "nav_home": "Startseite",
+  "nav_privacy": "Datenschutzerklärung",
+  "nav_terms": "Nutzungsbedingungen"
+ },
+ "fr": {
+  "title": "KaruiRoll – Triez votre photothèque en balayant",
+  "hero_title": "Balayez à gauche pour trier. À droite pour garder.",
+  "hero_lead": "KaruiRoll vous aide à ranger votre pellicule en quelques minutes : parcourez vos photos mois par mois, trouvez les doublons et captures d’écran sur votre iPhone et voyez combien d’espace vous pouvez libérer. Sans compte, sans publicité, sans abonnement.",
+  "b1": "100 % sur l’appareil",
+  "b2": "Sans compte",
+  "b3": "Sans publicité ni suivi",
+  "b4": "Achat unique",
+  "demo_l": "← À gauche : vers la corbeille",
+  "demo_r": "À droite : garder →",
+  "demo_u": "↑ Vers le haut : favori",
+  "features_title": "Fonctionnalités",
+  "f1t": "Tri rapide par balayage",
+  "f1d": "Passez en revue photos et vidéos mois par mois, toutes à la fois, ou revivez vos souvenirs avec « Ce jour-là ». Annuler vous ramène une étape en arrière.",
+  "f2t": "Corbeille sécurisée",
+  "f2d": "Les photos balayées sont seulement mises en attente. Vous les vérifiez et confirmez, puis iOS demande à nouveau. Les éléments supprimés restent 30 jours dans « Supprimés récemment ».",
+  "f3t": "Détection des doublons sur l’appareil",
+  "f3d": "Apple Vision compare de petites vignettes locales et regroupe les prises similaires. Une meilleure photo est suggérée automatiquement.",
+  "f4t": "Filtres intelligents",
+  "f4d": "Grandes vidéos, captures d’écran et photos floues possibles, avec leur nombre et l’espace récupérable.",
+  "f5t": "Suivi de l’espace libéré et widget",
+  "f5d": "Voyez ce que vous avez libéré aujourd’hui, ce mois-ci et au total, sur l’écran d’accueil et l’écran verrouillé.",
+  "f6t": "Confidentialité dès la conception",
+  "f6d": "Vos photos ne quittent jamais votre iPhone. KaruiRoll ne stocke que les identifiants des photos et vos choix, jamais de copies de vos photos.",
+  "price_title": "Un prix unique et clair",
+  "price_big": "Pro : ¥1 500 / 9,99 € / 8,99 £ — achat unique",
+  "price_sub": "Sans abonnement, sans renouvellement automatique. Le prix est affiché dans l’App Store de votre pays.",
+  "th_feature": "Fonction",
+  "th_free": "Gratuit",
+  "r1": "Tri par balayage",
+  "r1f": "50 balayages par jour",
+  "r1p": "Illimité",
+  "r2": "Corbeille, suppression confirmée, suivi de l’espace libéré",
+  "r3": "Doublons / grandes vidéos / captures / photos floues",
+  "r3f": "Aperçu (nombre et taille)",
+  "r3p": "Vérification complète et mise en attente groupée",
+  "r4": "« Ce jour-là », synchronisation iCloud facultative de la progression",
+  "q1": "Mes photos sont-elles envoyées en ligne ?",
+  "a1": "Non. Tout s’exécute sur votre iPhone avec PhotoKit et Vision d’Apple. KaruiRoll n’a ni serveur, ni outil d’analyse, ni publicité.",
+  "q2": "Puis-je supprimer des photos par erreur ?",
+  "a2": "Les photos balayées à gauche vont seulement dans la corbeille. La suppression n’a lieu qu’après votre confirmation, et iOS affiche sa propre demande de confirmation. Les éléments supprimés peuvent être récupérés pendant 30 jours dans « Supprimés récemment » de l’app Photos.",
+  "q3": "Pro est-il un abonnement ?",
+  "a3": "Non. Pro est un achat unique que vous pouvez restaurer sur vos appareils avec le même compte Apple.",
+  "q4": "Que se passe-t-il après 50 balayages gratuits ?",
+  "a4": "Vous pouvez continuer le lendemain. La corbeille, la suppression et vos statistiques restent disponibles avec l’offre gratuite.",
+  "q5": "Fonctionne-t-il avec l’accès limité aux photos ?",
+  "a5": "Oui. KaruiRoll fonctionne avec les photos que vous sélectionnez, et vous pouvez en ajouter à tout moment.",
+  "support_title": "Assistance",
+  "support_text": "Questions ou remarques ? Écrivez-nous à",
+  "disclaimer": "Les tailles affichées dans KaruiRoll sont des estimations. L’espace réellement libre dépend d’iOS, des réglages Photos iCloud et du moment où « Supprimés récemment » est vidé.",
+  "nav_home": "Accueil",
+  "nav_privacy": "Politique de confidentialité",
+  "nav_terms": "Conditions d’utilisation"
+ }
+};
+(function(){
+  var saved = null;
+  try { saved = localStorage.getItem("karuiroll_lang"); } catch (e) {}
+  var nav = (navigator.language || "en").slice(0, 2);
+  var q = null;
+  try { q = (new URLSearchParams(location.search).get("lang") || "").toLowerCase(); } catch (e) {}
+  var lang = (q && I18N[q]) ? q : (saved || (I18N[nav] ? nav : "en"));
+  function apply(l) {
+    var d = I18N[l]; if (!d) return;
+    lang = l;
+    document.documentElement.lang = l;
+    if (d.title) document.title = d.title;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      if (d[k] !== undefined) el.textContent = d[k];
+    });
+    document.querySelectorAll(".langs button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false");
+    });
+    try { localStorage.setItem("karuiroll_lang", l); } catch (e) {}
+  }
+  document.querySelectorAll(".langs button").forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.getAttribute("data-lang")); });
+  });
+  apply(lang);
+})();
+</script>
+</body>
+</html>
